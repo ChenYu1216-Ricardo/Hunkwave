@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Hunkwave interface preview</title>
+  <desc id="desc">A dark developer instrument that turns a git diff into mint and rose visual tracks.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#090b12"/><stop offset="1" stop-color="#10131c"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#6f5d9d" stop-opacity=".22"/><stop offset="1" stop-color="#090b12" stop-opacity="0"/></radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="8"/></filter>
+    <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#fff" stroke-opacity=".035"/></pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="920" cy="95" r="330" fill="url(#glow)"/>
+  <g font-family="Inter,Segoe UI,sans-serif">
+    <g transform="translate(55 42)">
+      <path d="M0 15h8l5-13 8 26 8-19 8 13 7-18 7 23 5-12h9" fill="none" stroke="#69f0cf" stroke-width="2.4"/>
+      <text x="82" y="22" fill="#f0f1ed" font-size="25" font-weight="700" letter-spacing="-1.2">Hunk<tspan fill="#69f0cf">wave</tspan></text>
+      <text x="210" y="20" fill="#59606d" font-family="Consolas,monospace" font-size="10" letter-spacing="2">DIFF INSTRUMENT</text>
+    </g>
+    <text x="55" y="142" fill="#69f0cf" font-family="Consolas,monospace" font-size="10" letter-spacing="2">EXPERIMENTAL DEVELOPER TOOL  /  LOCAL + DETERMINISTIC</text>
+    <text x="55" y="205" fill="#f0f1ed" font-size="62" font-weight="650" letter-spacing="-4">Hear what</text>
+    <text x="55" y="267" fill="none" stroke="#69f0cf" stroke-width="1.2" font-size="62" font-weight="650" letter-spacing="-4">changed.</text>
+  </g>
+
+  <g transform="translate(55 318)">
+    <rect width="355" height="250" rx="11" fill="#0a0c12" stroke="#fff" stroke-opacity=".1"/>
+    <path d="M0 38H355" stroke="#fff" stroke-opacity=".08"/>
+    <circle cx="17" cy="19" r="4" fill="#ff6f91" fill-opacity=".55"/><circle cx="31" cy="19" r="4" fill="#d6f46d" fill-opacity=".48"/><circle cx="45" cy="19" r="4" fill="#69f0cf" fill-opacity=".5"/>
+    <text x="145" y="22" fill="#707785" font-family="Consolas,monospace" font-size="9">change.diff</text>
+    <g font-family="Consolas,monospace" font-size="10">
+      <text x="17" y="63" fill="#7b8290">@@ -4,8 +4,12 @@ createPulse</text>
+      <text x="17" y="85" fill="#ff6f91">− const strength = signal.value;</text>
+      <text x="17" y="107" fill="#69f0cf">+ const strength = clamp(value, 0, 1);</text>
+      <text x="17" y="129" fill="#69f0cf">+ const threshold = ambient ? .32 : .5;</text>
+      <text x="17" y="151" fill="#68707e">  return &#123;</text>
+      <text x="17" y="173" fill="#69f0cf">+   active: strength &gt; threshold,</text>
+      <text x="17" y="195" fill="#69f0cf">+   confidence: strength * 100</text>
+      <text x="17" y="217" fill="#68707e">  &#125;;</text>
+    </g>
+  </g>
+
+  <g transform="translate(432 318)">
+    <rect width="713" height="250" rx="11" fill="#10131c" stroke="#fff" stroke-opacity=".1"/>
+    <rect width="713" height="250" rx="11" fill="url(#grid)"/>
+    <g font-family="Consolas,monospace" font-size="9">
+      <text x="19" y="25" fill="#69f0cf">02</text><text x="39" y="25" fill="#d7d9dc">CHANGE SCORE</text>
+      <circle cx="577" cy="22" r="3" fill="#69f0cf"/><text x="588" y="25" fill="#646b78">SCORE READY</text>
+    </g>
+    <path d="M20 74H693M20 135H693M20 196H693" stroke="#8090ad" stroke-opacity=".13"/>
+    <g stroke-linecap="round">
+      <path d="M46 74V44M73 74V58M100 74V35M127 74V82M154 74V50M181 74V26M208 74V91M235 74V41M262 74V61M289 74V30M316 74V88M343 74V47M370 74V21M397 74V63M424 74V94M451 74V39M478 74V56M505 74V28M532 74V84M559 74V48M586 74V18M613 74V65M640 74V36M667 74V89" stroke="#69f0cf" stroke-width="5"/>
+      <path d="M64 135V156M91 135V125M118 135V170M145 135V115M172 135V150M199 135V180M226 135V119M253 135V161M280 135V108M307 135V147M334 135V175M361 135V112M388 135V154M415 135V184M442 135V121M469 135V165M496 135V105M523 135V151M550 135V177M577 135V117M604 135V159M631 135V109M658 135V168" stroke="#ff6f91" stroke-width="4"/>
+      <path d="M55 196V190M82 196V201M109 196V187M136 196V203M163 196V191M190 196V204M217 196V188M244 196V201M271 196V189M298 196V205M325 196V190M352 196V202M379 196V187M406 196V204M433 196V190M460 196V201M487 196V188M514 196V203M541 196V190M568 196V205M595 196V189M622 196V201M649 196V188" stroke="#71809f" stroke-width="3"/>
+    </g>
+    <path d="M495 43V223" stroke="#d6f46d" stroke-opacity=".85"/>
+    <circle cx="495" cy="43" r="3" fill="#d6f46d"/>
+    <text x="609" y="231" fill="#555c69" font-family="Consolas,monospace" font-size="8" letter-spacing="1">SEED / 8A36F2C1</text>
+  </g>
+  <text x="55" y="606" fill="#4f5663" font-family="Consolas,monospace" font-size="9" letter-spacing="1.4">NO UPLOADS  ·  NO SAMPLES  ·  NO MODELS  ·  MIT LICENSE</text>
+</svg>

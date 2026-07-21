@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="Turn a git diff into a deterministic audiovisual fingerprint — locally, in your browser.">
+  <title>Hunkwave — Hear what changed</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Hunkwave home">
+      <svg class="brand-wave" viewBox="0 0 42 24" aria-hidden="true">
+        <path d="M2 12h5l3-8 5 16 5-12 5 8 4-11 4 14 3-7h4"/>
+      </svg>
+      <span>Hunk<em>wave</em></span>
+      <small>diff instrument</small>
+    </a>
+    <nav class="top-actions" aria-label="Project links">
+      <button class="ghost-button" id="shortcutButton" type="button"><span>Shortcuts</span><kbd>?</kbd></button>
+      <a class="source-button" id="sourceLink" href="https://github.com/ChenYu1216-Ricardo/hunkwave" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C14.8 4.7 16 5 16 5c.6 1.5.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.5 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.4 11.4 0 0 0 12 .8Z"/></svg><span>Source</span></a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span>Experimental developer tool</span><i></i> local / deterministic / zero-dependency</p>
+        <h1>Hear what<br><em>changed.</em></h1>
+      </div>
+      <div class="hero-note">
+        <span class="note-index">001</span>
+        <p>Every code change has a shape. Hunkwave turns a unified diff into a score you can see, scrub, and play — without uploading a single line.</p>
+        <div class="hero-tags"><span>Web Audio</span><span>Canvas</span><span>MIT</span></div>
+      </div>
+    </section>
+
+    <section class="studio" aria-label="Hunkwave diff instrument">
+      <aside class="input-deck">
+        <div class="section-title">
+          <div><span>01</span><h2>Patch input</h2></div>
+          <button class="text-button" id="exampleButton" type="button">Load example</button>
+        </div>
+
+        <div class="editor-shell" id="editorShell">
+          <div class="editor-bar">
+            <span class="traffic"><i></i><i></i><i></i></span>
+            <code>change.diff</code>
+            <span id="lineCount">0 lines</span>
+          </div>
+          <textarea id="diffInput" spellcheck="false" aria-label="Unified git diff input" placeholder="Paste the output of git diff here..."></textarea>
+          <div class="drop-layer" id="dropLayer"><strong>Drop the patch</strong><span>.diff, .patch, or text</span></div>
+        </div>
+
+        <p class="input-error" id="inputError" role="alert" aria-live="polite"></p>
+        <div class="privacy-line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.8 7.7 7 10 4.2-2.3 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-5"/></svg><span>Parsed inside this tab. Never sent or saved.</span></div>
+        <button class="compose-button" id="composeButton" type="button"><span>Compose change</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z"/></svg></button>
+      </aside>
+
+      <section class="score-deck">
+        <div class="score-header">
+          <div class="section-title score-title">
+            <div><span>02</span><h2>Change score</h2></div>
+            <div class="status-pill" id="statusPill"><i></i><span>Waiting for patch</span></div>
+          </div>
+          <div class="score-actions">
+            <button class="square-button" id="copySeedButton" type="button" aria-label="Copy fingerprint seed" title="Copy seed"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button>
+            <button class="square-button" id="exportButton" type="button" aria-label="Export fingerprint as PNG" title="Export PNG"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 18v3h14v-3"/></svg></button>
+          </div>
+        </div>
+
+        <div class="metrics" aria-label="Diff summary">
+          <div><span>Files</span><strong id="filesMetric">—</strong></div>
+          <div><span>Hunks</span><strong id="hunksMetric">—</strong></div>
+          <div class="positive"><span>Additions</span><strong id="addsMetric">—</strong></div>
+          <div class="negative"><span>Deletions</span><strong id="deletesMetric">—</strong></div>
+          <div class="character"><span>Character</span><strong id="characterMetric">Silent</strong></div>
+        </div>
+
+        <div class="canvas-shell" id="canvasShell">
+          <canvas id="scoreCanvas" aria-label="Visual score of the diff"></canvas>
+          <div class="empty-score" id="emptyScore">
+            <div class="empty-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <strong>No signal yet</strong>
+            <span>A patch becomes a playable timeline here.</span>
+          </div>
+          <div class="canvas-tip" id="canvasTip" role="status"></div>
+          <div class="seed" id="seedLabel">seed / ————————</div>
+        </div>
+
+        <div class="transport">
+          <button class="play-button" id="playButton" type="button" aria-label="Play score" disabled>
+            <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z"/></svg>
+            <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+          </button>
+          <div class="timecode" id="timecode">00:00</div>
+          <input class="scrubber" id="scrubber" type="range" min="0" max="1000" value="0" aria-label="Score position" disabled>
+          <div class="timecode total" id="durationLabel">00:00</div>
+          <button class="mute-button" id="muteButton" type="button" aria-label="Mute audio" aria-pressed="false">
+            <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4ZM17 9c1 1 1 5 0 6M20 7c2 3 2 7 0 10"/></svg>
+            <svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4ZM17 9l4 6M21 9l-4 6"/></svg>
+          </button>
+        </div>
+
+        <div class="mixer">
+          <label><span>Tempo</span><strong id="bpmLabel">112 BPM</strong><input id="bpmInput" type="range" min="60" max="180" value="112"></label>
+          <div class="scale-control"><span>Scale</span><div><button class="active" data-scale="minor" type="button">Minor</button><button data-scale="pentatonic" type="button">Penta</button><button data-scale="lydian" type="button">Lydian</button></div></div>
+          <div class="legend"><span><i class="add"></i>Added</span><span><i class="delete"></i>Deleted</span><span><i class="context"></i>Context</span></div>
+        </div>
+
+        <div class="track-list" id="trackList" aria-label="File tracks"></div>
+      </section>
+    </section>
+
+    <section class="method" id="source">
+      <div class="method-heading"><p class="eyebrow"><span>Mapping protocol</span><i></i> how the score is made</p><h2>Not random.<br><em>Reproducible.</em></h2></div>
+      <div class="method-grid">
+        <article><span>+</span><h3>Additions rise</h3><p>Mint pulses sit above a file track and trigger a bright triangle voice.</p></article>
+        <article><span>−</span><h3>Deletions fall</h3><p>Rose pulses sit below the line and sound one octave lower.</p></article>
+        <article><span>⌁</span><h3>Structure shapes tone</h3><p>Path hashes set roots; punctuation density moves octaves; length sets duration.</p></article>
+        <article><span>#</span><h3>Every patch has a seed</h3><p>The same diff and controls always produce the same visual and musical phrase.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>Hunkwave / open-source diff instrument</span><span>Built with browser standards, no samples, no models.</span></footer>
+
+  <dialog id="shortcutDialog">
+    <button class="dialog-close" id="dialogClose" type="button" aria-label="Close shortcuts">×</button>
+    <p class="eyebrow"><span>Keyboard map</span><i></i> move quickly</p>
+    <h2>Stay in the flow.</h2>
+    <div class="shortcut-grid"><span><kbd>Space</kbd> Play / pause</span><span><kbd>R</kbd> Restart score</span><span><kbd>E</kbd> Export PNG</span><span><kbd>/</kbd> Focus patch</span><span><kbd>?</kbd> Open this map</span><span><kbd>Esc</kbd> Close panel</span></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

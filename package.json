@@ -1,0 +1,12 @@
+{
+  "name": "hunkwave",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turn a git diff into a deterministic audiovisual fingerprint.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node --check engine.js && node --check app.js"
+  },
+  "keywords": ["git", "diff", "sonification", "visualization", "web-audio", "generative-art"],
+  "license": "MIT"
+}
